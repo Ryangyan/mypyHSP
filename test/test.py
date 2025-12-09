@@ -90,7 +90,7 @@ def main():
     def plotter(circles):
         plot_circles(grid_ori, circles)
         plt.draw()
-        raw_input('continue?')
+        input('continue?')
     set_plot(explorer)
 
     print('Begin?')
@@ -105,7 +105,7 @@ def main():
     plot_circles(grid_ori, explorer.circle_path)
     np.savetxt('{}/{}_ose.txt'.format(filepath, seq), explorer.path(), delimiter=',')
     plt.draw()
-    raw_input('Plotting')
+    input('Plotting')
 
 
 if __name__ == '__main__':

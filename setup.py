@@ -16,11 +16,12 @@ setuptools.setup(
     license='MIT',
     install_requires=[
         'numpy',
-        'numba',
+        'numba<0.63.0',
         'reeds_shepp',
         'matplotlib',
         'opencv-python',
         'scipy'],
+    python_requires='>=3.8, <3.15',
     classifiers=[
         "Programming Language :: Python :: 2",
         "License :: OSI Approved :: MIT License",

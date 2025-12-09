@@ -96,7 +96,7 @@ class OrientationSpaceExplorer(object):
         :param open_set: we define the open set as a set in which items are sorted from Large to Small by cost.
         """
         open_set.extend(zip(map(lambda x: x.f, expansion), expansion))
-        open_set.sort(reverse=True)
+        open_set.sort(key=lambda item: item[0], reverse=True)
 
     @staticmethod
     def pop_top(open_set):
@@ -199,7 +199,7 @@ class OrientationSpaceExplorer(object):
             return x1, y1, a1
         neighbors = numba.typed.List()
         neighbors.append((0., 0., 0.)), neighbors.pop()
-        for n in np.radians(np.linspace(-90, 90, number / 2)):
+        for n in np.radians(np.linspace(-90, 90, number // 2)):
             neighbor = (radius * np.cos(n), radius * np.sin(n), n)
             opposite = (radius * np.cos(n + np.pi), radius * np.sin(n + np.pi), n)
             neighbor = lcs2gcs(neighbor)
